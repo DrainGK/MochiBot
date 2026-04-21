@@ -3,6 +3,7 @@ import sys
 import time
 import config as cfg
 from face_renderer import FaceRenderer
+from robot_state import RobotState, State
 
 KEY_EXPRESSIONS = {
     pygame.K_1: "idle",
@@ -15,8 +16,8 @@ KEY_EXPRESSIONS = {
 }
 
 HINT_LINES = [
-    "1=idle  2=happy  3=curious  4=surprised",
-    "5=sleepy  6=win  7=lose  SPACE=blink  Q=quit",
+    "1-7=expression  SPACE=blink  Q=quit",
+    "G=greeting  M=game  R=qr  I=idle",
 ]
 
 
@@ -29,6 +30,7 @@ def main():
     clock = pygame.time.Clock()
 
     renderer = FaceRenderer()
+    robot = RobotState()
     font = pygame.font.SysFont(None, 28)
 
     last_time = time.time()
@@ -48,13 +50,32 @@ def main():
                     renderer.trigger_blink()
                 elif event.key in KEY_EXPRESSIONS:
                     renderer.set_expression(KEY_EXPRESSIONS[event.key])
+                elif event.key == pygame.K_g:
+                    robot.on_face_detected()
+                elif event.key == pygame.K_m:
+                    robot.start_game()
+                elif event.key == pygame.K_r:
+                    robot.show_qr()
+                elif event.key == pygame.K_i:
+                    robot.go_idle()
 
+        # Update state machine (handles auto-transitions)
+        robot.update(dt)
+
+        # State machine drives the expression
+        renderer.set_expression(robot.expression)
         renderer.update(dt)
 
         screen.fill(cfg.BACKGROUND_COLOR)
         renderer.draw(screen)
 
-        # Keyboard hint overlay
+        # HUD: current state
+        state_text = font.render(
+            "State: " + robot.state_name.upper(), True, (160, 200, 220)
+        )
+        screen.blit(state_text, (20, 20))
+
+        # Keyboard hints
         for i, line in enumerate(HINT_LINES):
             text = font.render(line, True, (100, 130, 160))
             screen.blit(text, (20, cfg.SCREEN_HEIGHT - 55 + i * 26))

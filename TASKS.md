@@ -5,17 +5,17 @@
 - [x] 1.2 visage avec yeux et bouche
 - [x] 1.3 clignement automatique
 - [x] 1.4 contrôles clavier (1-7 expressions, Q quitter)
-- [ ] ✋ PAUSE — valider le rendu visuel
+- [x] ✋ PAUSE — valider le rendu visuel
 
 ## Phase 2 : state machine
-- [ ] 2.1 créer robot_state.py
-- [ ] 2.2 transitions idle → greeting → game → qr
-- [ ] ✋ PAUSE — tester les transitions manuellement
+- [x] 2.1 créer robot_state.py
+- [x] 2.2 transitions idle → greeting → game → qr
+- [x] ✋ PAUSE — tester les transitions manuellement
 
 ## Phase 3 : webcam
-- [ ] 3.1 ouvrir webcam avec OpenCV
-- [ ] 3.2 détecter visage avec MediaPipe
-- [ ] 3.3 retourner position x/y entre 0.0 et 1.0
+- [x] 3.1 ouvrir webcam avec OpenCV
+- [x] 3.2 détecter visage avec MediaPipe
+- [x] 3.3 retourner position x/y entre 0.0 et 1.0
 - [ ] ✋ PAUSE — vérifier la détection sur ton visage
 
 ## Phase 4 : eye tracking
