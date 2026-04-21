@@ -16,12 +16,12 @@
 - [x] 3.1 ouvrir webcam avec OpenCV
 - [x] 3.2 détecter visage avec MediaPipe
 - [x] 3.3 retourner position x/y entre 0.0 et 1.0
-- [ ] ✋ PAUSE — vérifier la détection sur ton visage
+- [x] ✋ PAUSE — vérifier la détection sur ton visage
 
 ## Phase 4 : eye tracking
-- [ ] 4.1 connecter vision.py à face_renderer.py
-- [ ] 4.2 yeux suivent le visage détecté
-- [ ] 4.3 idle lent si pas de visage
+- [x] 4.1 connecter vision.py à face_renderer.py
+- [x] 4.2 yeux suivent le visage détecté
+- [x] 4.3 idle lent si pas de visage
 - [ ] ✋ PAUSE — valider le feeling du suivi
 
 ## Phase 5 : audio
