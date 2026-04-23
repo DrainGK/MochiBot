@@ -5,3 +5,7 @@ __pycache__/
 *.log
 assets/sounds/*.mp3
 assets/sounds/*.wav
+
+# OAuth credentials — never commit
+report_pipeline/credentials.json
+report_pipeline/token.json

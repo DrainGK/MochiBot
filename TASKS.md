@@ -30,10 +30,10 @@
 - [x] ✋ PAUSE — tester les sons
 
 ## Phase 6 : jankenpon
-- [ ] 6.1 choix R/S/P au clavier
-- [ ] 6.2 robot choisit aléatoirement
-- [ ] 6.3 afficher résultat + changer expression
-- [ ] ✋ PAUSE — jouer 10 parties pour valider
+- [x] 6.1 choix R/S/P au clavier
+- [x] 6.2 robot choisit aléatoirement
+- [x] 6.3 afficher résultat + changer expression
+- [x] ✋ PAUSE — jouer 10 parties pour valider
 
 ## Phase 7 : QR code
 - [ ] 7.1 afficher image assets/qr/company_qr.png
