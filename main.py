@@ -7,15 +7,16 @@ from robot_state import RobotState, State
 from vision import VisionTracker
 from audio import AudioManager
 from janken import JankenGame
+from qr_screen import QRScreen
 
 KEY_EXPRESSIONS = {
-    pygame.K_1: "idle",
+    pygame.K_1: "curious",
     pygame.K_2: "happy",
-    pygame.K_3: "curious",
+    pygame.K_3: "excited",
     pygame.K_4: "surprised",
     pygame.K_5: "sleepy",
-    pygame.K_6: "win",
-    pygame.K_7: "lose",
+    pygame.K_6: "shocked",
+    pygame.K_7: "sad",
 }
 
 # Janken: A=rock  Z=scissors  E=paper  (only active in GAME state)
@@ -38,7 +39,22 @@ NO_FACE_DELAY = 2.0
 def main():
     pygame.init()
 
-    flags  = pygame.FULLSCREEN if cfg.FULLSCREEN else 0
+    # Detect actual screen resolution and override config
+    info = pygame.display.Info()
+    if cfg.FULLSCREEN:
+        flags = pygame.FULLSCREEN
+        cfg.SCREEN_WIDTH  = info.current_w
+        cfg.SCREEN_HEIGHT = info.current_h
+    else:
+        # Windowed: fit inside the display with a small margin
+        margin = 60
+        cfg.SCREEN_WIDTH  = min(cfg.SCREEN_WIDTH,  info.current_w  - margin)
+        cfg.SCREEN_HEIGHT = min(cfg.SCREEN_HEIGHT, info.current_h  - margin)
+        flags = 0
+    # Re-center face now that we know the actual dimensions
+    cfg.FACE_CX = cfg.SCREEN_WIDTH  // 2
+    cfg.FACE_CY = cfg.SCREEN_HEIGHT // 2
+
     screen = pygame.display.set_mode((cfg.SCREEN_WIDTH, cfg.SCREEN_HEIGHT), flags)
     pygame.display.set_caption("MochiBot")
     clock  = pygame.time.Clock()
@@ -48,6 +64,7 @@ def main():
     vision   = VisionTracker()
     audio    = AudioManager()
     janken   = JankenGame()
+    qr_screen = QRScreen()
     vision.start()
 
     font_large = pygame.font.SysFont(None, 64)
@@ -142,6 +159,8 @@ def main():
 
         if robot.state == State.GAME:
             janken.draw(screen, font_large, font_small, cfg.SCREEN_WIDTH, cfg.SCREEN_HEIGHT)
+        elif robot.state == State.QR:
+            qr_screen.draw(screen, cfg.SCREEN_WIDTH, cfg.SCREEN_HEIGHT)
         else:
             for i, line in enumerate(HINT_LINES):
                 text = font_small.render(line, True, (100, 130, 160))

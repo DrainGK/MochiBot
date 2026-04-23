@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(git add *)",
+      "Bash(git commit *)",
+      "Bash(git push *)",
+      "Bash(git checkout *)",
+      "Bash(dir \"c:\\\\Users\\\\vnext\\\\OneDrive\\\\デスクトップ\\\\Workspace\\\\Python\\\\MochiBot\\\\report_pipeline\")"
+    ]
+  }
+}

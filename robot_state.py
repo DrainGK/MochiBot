@@ -13,9 +13,9 @@ class State(Enum):
 
 class RobotState:
     EXPRESSION_MAP = {
-        State.IDLE:     "idle",
+        State.IDLE:     "curious",
         State.GREETING: "happy",
-        State.GAME:     "curious",
+        State.GAME:     "thinking",
         State.QR:       "surprised",
     }
 

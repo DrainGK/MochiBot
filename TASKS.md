@@ -36,6 +36,6 @@
 - [x] ✋ PAUSE — jouer 10 parties pour valider
 
 ## Phase 7 : QR code
-- [ ] 7.1 afficher image assets/qr/company_qr.png
-- [ ] 7.2 afficher texte japonais
-- [ ] ✋ PAUSE — validation finale avant expo
+- [x] 7.1 afficher image assets/qr/company_qr.png
+- [x] 7.2 afficher texte japonais
+- [x] ✋ PAUSE — validation finale avant expo

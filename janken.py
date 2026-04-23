@@ -18,12 +18,14 @@ LABELS = {
 }
 
 OUTCOME_EXPRESSION = {
-    "win":  "win",
-    "lose": "lose",
-    "draw": "curious",
+    "win":  "excited",
+    "lose": "sad",
+    "draw": "thinking",
 }
 
-RESULT_DISPLAY_TIME = 3.0
+SHOW_PICK_DURATION = 5.0   # seconds to show robot's pick face before outcome
+
+RESULT_DISPLAY_TIME = 7.0
 
 
 def robot_choice():
@@ -41,12 +43,18 @@ class JankenRound:
         self.player     = player
         self.robot_pick = robot_pick
         self.outcome    = evaluate(player, robot_pick)
-        self.expression = OUTCOME_EXPRESSION[self.outcome]
         self._born      = time.time()
 
     @property
     def expired(self):
         return time.time() - self._born >= RESULT_DISPLAY_TIME
+
+    @property
+    def expression(self):
+        """Phase 1: show robot pick face; Phase 2: show outcome expression."""
+        if time.time() - self._born < SHOW_PICK_DURATION:
+            return self.robot_pick          # "rock" / "paper" / "scissors"
+        return OUTCOME_EXPRESSION[self.outcome]
 
     @property
     def player_label(self):
@@ -102,11 +110,15 @@ class JankenGame:
 
         if self.current is None:
             return
+        import time as _time
+        if _time.time() - self.current._born < SHOW_PICK_DURATION:
+            return  # still showing pick face — no chatbox yet
 
         r = self.current
-        panel_w, panel_h = 700, 220
-        px = screen_w  // 2 - panel_w // 2
-        py = screen_h  // 2 + 290
+        panel_w = min(700, screen_w - 40)
+        panel_h = 220
+        px = screen_w // 2 - panel_w // 2
+        py = min(screen_h // 2 + 290, screen_h - panel_h - 20)
 
         panel = pygame.Surface((panel_w, panel_h), pygame.SRCALPHA)
         panel.fill((10, 15, 30, 210))
