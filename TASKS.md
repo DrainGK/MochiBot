@@ -22,12 +22,12 @@
 - [x] 4.1 connecter vision.py à face_renderer.py
 - [x] 4.2 yeux suivent le visage détecté
 - [x] 4.3 idle lent si pas de visage
-- [ ] ✋ PAUSE — valider le feeling du suivi
+- [x] ✋ PAUSE — valider le feeling du suivi
 
 ## Phase 5 : audio
-- [ ] 5.1 jouer fichiers WAV/MP3
-- [ ] 5.2 pas de crash si fichier manquant
-- [ ] ✋ PAUSE — tester les sons
+- [x] 5.1 jouer fichiers WAV/MP3
+- [x] 5.2 pas de crash si fichier manquant
+- [x] ✋ PAUSE — tester les sons
 
 ## Phase 6 : jankenpon
 - [ ] 6.1 choix R/S/P au clavier

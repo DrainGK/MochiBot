@@ -5,6 +5,7 @@ import config as cfg
 from face_renderer import FaceRenderer
 from robot_state import RobotState, State
 from vision import VisionTracker
+from audio import AudioManager
 
 KEY_EXPRESSIONS = {
     pygame.K_1: "idle",
@@ -37,6 +38,7 @@ def main():
     renderer = FaceRenderer()
     robot    = RobotState()
     vision   = VisionTracker()
+    audio    = AudioManager()
     vision.start()
 
     font = pygame.font.SysFont(None, 28)
@@ -45,6 +47,9 @@ def main():
     eye_x = 0.0
     eye_y = 0.0
     last_face_seen = 0.0   # timestamp of last detected face
+
+    # State transition tracking for audio cues
+    prev_state = robot.state
 
     last_time = time.time()
 
@@ -75,6 +80,19 @@ def main():
         # --- State machine ---
         robot.update(dt)
         renderer.set_expression(robot.expression)
+
+        # --- Audio: fire sound on state entry ---
+        if robot.state != prev_state:
+            _STATE_SOUNDS = {
+                State.GREETING: "greeting",
+                State.GAME:     "game_start",
+                State.QR:       "qr",
+                State.IDLE:     "idle",
+            }
+            sound_name = _STATE_SOUNDS.get(robot.state)
+            if sound_name:
+                audio.play(sound_name)
+            prev_state = robot.state
 
         # --- Renderer update (sets idle drift internally) ---
         renderer.update(dt)
