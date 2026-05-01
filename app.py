@@ -11,6 +11,8 @@ from janken import JankenGame
 from mochi_state import MochiState
 from qr_screen import QRScreen
 from robot_state import RobotState, State
+from services.dialogue_service import DialogueService
+from services.dialogue_worker import DialogueWorker
 from tts import TTSManager
 from vision import VisionTracker
 
@@ -31,7 +33,7 @@ KEY_JANKEN = {
     pygame.K_e: "paper",
 }
 
-DIALOGUE_CYCLE = ["hello", "how_are_you", "play", "vnext"]
+DEBUG_USER_TEXT = "Hello MochatBot"
 
 HINT_LINES = [
     "1-7=expression  SPACE=blink  Q=quit  T=speak",
@@ -67,6 +69,8 @@ class MochiApp:
         self.qr_screen = QRScreen()
         self.tts = TTSManager()
         self.tts.set_renderer(self.renderer)
+        self.dialogue_worker = DialogueWorker(DialogueService())
+        self.dialogue_worker.start()
         self.vision.start()
 
         self.tts.precache()
@@ -79,7 +83,7 @@ class MochiApp:
         self.last_face_seen = 0.0
         self.last_hand_played = 0.0
         self.last_greeted = 0.0
-        self.dialogue_idx = 0
+        self.speaking_until = 0.0
         self.prev_state = self.robot.state
         self.last_time = time.time()
         self.hand = None
@@ -137,21 +141,42 @@ class MochiApp:
         elif key == pygame.K_i:
             self.robot.go_idle()
         elif key == pygame.K_t:
-            key_name = DIALOGUE_CYCLE[self.dialogue_idx % len(DIALOGUE_CYCLE)]
-            self.tts.say(key_name)
-            self.dialogue_idx += 1
+            self._submit_debug_dialogue()
 
     def _update(self, dt, now):
         self.robot.update(dt)
         self.state.expression = self.robot.expression
 
         self._handle_robot_state_entry()
+        self._poll_dialogue(now)
         face_pos = self._update_vision_face(dt, now)
         self._update_vision_hand(now)
         self._update_janken()
 
         self.controller.update(dt)
         self.face_pos = face_pos
+
+    def _submit_debug_dialogue(self):
+        self.state.current_user_text = DEBUG_USER_TEXT
+        self.state.current_bot_text = ""
+        self.state.last_error = None
+        self.state.is_listening = False
+        self.state.is_thinking = True
+        self.state.is_speaking = False
+        self.speaking_until = 0.0
+        self.dialogue_worker.submit(DEBUG_USER_TEXT)
+
+    def _poll_dialogue(self, now):
+        while not self.dialogue_worker.output_queue.empty():
+            bot_text = self.dialogue_worker.output_queue.get_nowait()
+            self.state.current_bot_text = bot_text
+            self.state.is_thinking = False
+            self.state.is_speaking = True
+            self.speaking_until = now + 2.0
+
+        if self.state.is_speaking and self.speaking_until and now >= self.speaking_until:
+            self.state.is_speaking = False
+            self.speaking_until = 0.0
 
     def _handle_robot_state_entry(self):
         if self.robot.state == self.prev_state:
@@ -252,5 +277,6 @@ class MochiApp:
 
     def quit(self):
         self.vision.stop()
+        self.dialogue_worker.stop()
         pygame.quit()
         sys.exit()

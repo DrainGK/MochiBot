@@ -41,17 +41,17 @@
 - [ ] ✋ PAUSE — `python main.py` still works
 
 ## Phase 6 — Add DialogueService
-- [ ] 6.1 create `prompts/mochabot_system.txt`
-- [ ] 6.2 create `services/dialogue_service.py` (OpenAI Responses API, model from config, max 25 tokens, fallback on error)
-- [ ] 6.3 add sanitization (max ~12 words)
-- [ ] 6.4 add tests with mock OpenAI client (normal reply / empty / exception / long output)
+- [x] 6.1 create `prompts/mochabot_system.txt`
+- [x] 6.2 create `services/dialogue_service.py` (OpenAI Responses API, model from config, max 25 tokens, fallback on error)
+- [x] 6.3 add sanitization (max ~12 words)
+- [x] 6.4 add tests with mock OpenAI client (normal reply / empty / exception / long output)
 - [ ] ✋ PAUSE — tests pass without API key
 
 ## Phase 7 — Add Non-Blocking Dialogue Queue
-- [ ] 7.1 create `services/dialogue_worker.py` with input/output queues + daemon thread
-- [ ] 7.2 wire in `app.py` (start on init, stop on quit)
-- [ ] 7.3 temporary key `T` simulates user → thinking → reply → brief speaking
-- [ ] 7.4 tests with fake DialogueService
+- [x] 7.1 create `services/dialogue_worker.py` with input/output queues + daemon thread
+- [x] 7.2 wire in `app.py` (start on init, stop on quit)
+- [x] 7.3 temporary key `T` simulates user → thinking → reply → brief speaking
+- [x] 7.4 tests with fake DialogueService
 - [ ] ✋ PAUSE — pressing T doesn't freeze animation
 
 ## Phase 8 — Add Text Display Overlay for Debug
