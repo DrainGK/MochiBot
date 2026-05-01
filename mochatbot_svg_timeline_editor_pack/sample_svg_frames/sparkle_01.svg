@@ -1,0 +1,9 @@
+<svg width="553" height="169" viewBox="0 0 553 169" fill="none" xmlns="http://www.w3.org/2000/svg">
+<defs>
+  <filter id="shadow" x="-20%" y="-20%" width="140%" height="160%" filterUnits="objectBoundingBox" color-interpolation-filters="sRGB">
+    <feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#5B2ABF" flood-opacity="0.22"/>
+  </filter>
+</defs>
+<g filter="url(#shadow)"><rect x="60" y="56" width="50" height="49" rx="24.5" fill="#CBF9FE"/></g><g filter="url(#shadow)"><path d="M90.50 75.60C95.50 80.60 95.50 88.60 90.50 93.60L72.50 110.60L54.50 92.60000C49.50 87.60 49.50 80.60 54.50 75.60C59.50 70.60 67.50 70.60 72.50 75.60L72.50 75.60C77.50 70.60 85.50 70.60 90.50 75.60Z" fill="#CBF9FE"/></g>
+<g filter="url(#shadow)"><rect x="442" y="56" width="50" height="49" rx="24.5" fill="#CBF9FE"/></g><g filter="url(#shadow)"><path d="M436.50 75.60C431.50 80.60 431.50 88.60 436.50 93.60L454.50 110.60L472.50 92.60000C477.50 87.60 477.50 80.60 472.50 75.60C467.50 70.60 459.50 70.60 454.50 75.60L454.50 75.60C449.50 70.60 441.50 70.60 436.50 75.60Z" fill="#CBF9FE"/></g>
+</svg>

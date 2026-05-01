@@ -1,0 +1,12 @@
+<svg width="641" height="220.43951915852745" viewBox="0 0 641 220.43951915852745" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g filter="url(#fl)">
+<path d="M 60.00 99.52 A 67.50 43.52 0 0 1 127.50 56.00 L 127.50 56.00 A 67.50 57.35 0 0 1 195.00 113.35 L 195.00 111.19 A 67.50 45.25 0 0 1 127.50 156.44 L 127.50 156.44 A 67.50 45.25 0 0 1 60.00 111.19 Z" fill="#CBF9FE"/>
+</g>
+<g filter="url(#fr)">
+<path d="M 446.00 113.35 A 67.50 57.35 0 0 1 513.50 56.00 L 513.50 56.00 A 67.50 43.52 0 0 1 581.00 99.52 L 581.00 111.19 A 67.50 45.25 0 0 1 513.50 156.44 L 513.50 156.44 A 67.50 45.25 0 0 1 446.00 111.19 Z" fill="#CBF9FE"/>
+</g>
+<defs>
+<filter id="fl" x="0" y="0" width="255" height="220.43951915852745" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/><feMorphology radius="10" operator="dilate" in="SourceAlpha" result="eff"/><feOffset dy="4"/><feGaussianBlur stdDeviation="25"/><feComposite in2="hardAlpha" operator="out"/><feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0.816667  0 0 0 0 1  0 0 0 0.5 0"/><feBlend mode="normal" in2="BackgroundImageFix" result="eff"/><feBlend mode="normal" in="SourceGraphic" in2="eff" result="shape"/></filter>
+<filter id="fr" x="386" y="0" width="255" height="220.43951915852745" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/><feMorphology radius="10" operator="dilate" in="SourceAlpha" result="eff"/><feOffset dy="4"/><feGaussianBlur stdDeviation="25"/><feComposite in2="hardAlpha" operator="out"/><feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0.816667  0 0 0 0 1  0 0 0 0.5 0"/><feBlend mode="normal" in2="BackgroundImageFix" result="eff"/><feBlend mode="normal" in="SourceGraphic" in2="eff" result="shape"/></filter>
+</defs>
+</svg>

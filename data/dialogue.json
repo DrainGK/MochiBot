@@ -1,0 +1,182 @@
+{
+  "hello": {
+    "en": "Hello! Nice to meet you!",
+    "ja": "こんにちは！はじめまして！"
+  },
+  "hello_meow": {
+    "en": "Hello meow meow MEOW meow!",
+    "ja": "こんにちはにゃんにゃんニャン！"
+  },
+  "hello_excited": {
+    "en": "Hi hi! Meow meow! I am happy to see you!",
+    "ja": "やっほー！にゃんにゃん！会えてうれしいにゃ！"
+  },
+  "hello_robot_cat": {
+    "en": "Beep boop meow! Robot cat online!",
+    "ja": "ピポパにゃん！ロボねこ起動したにゃ！"
+  },
+  "how_are_you": {
+    "en": "How are you doing today?",
+    "ja": "お元気ですか？"
+  },
+  "how_are_you_cute": {
+    "en": "How are you today, meow meow?",
+    "ja": "今日は元気かにゃん？"
+  },
+  "feeling_good": {
+    "en": "I feel super good today! Meow meow!",
+    "ja": "今日はとっても元気だにゃん！"
+  },
+  "happy": {
+    "en": "I am happy! Meow meow MEOW!",
+    "ja": "うれしいにゃ！にゃんにゃんニャン！"
+  },
+  "curious": {
+    "en": "Hmm? What is that? Meow?",
+    "ja": "ん？それは何かにゃ？"
+  },
+  "thinking": {
+    "en": "Thinking... meow... calculating... meow meow...",
+    "ja": "考え中にゃ…計算中にゃん…"
+  },
+  "loading": {
+    "en": "Loading... meow meow meow...",
+    "ja": "読み込み中にゃん…にゃんにゃん…"
+  },
+  "confused": {
+    "en": "Meow? MEOW? I am a little confused!",
+    "ja": "にゃ？ニャン？ちょっとわからないにゃ！"
+  },
+  "surprised": {
+    "en": "Wow! MEOW! That surprised me!",
+    "ja": "わあ！ニャン！びっくりしたにゃ！"
+  },
+  "sleepy": {
+    "en": "I am sleepy... meow meow... zzz...",
+    "ja": "眠いにゃ…にゃんにゃん…すやすや…"
+  },
+  "ready": {
+    "en": "I am ready! Meow mode activated!",
+    "ja": "準備できたにゃ！にゃんモード起動！"
+  },
+  "play": {
+    "en": "Would you like to play rock paper scissors?",
+    "ja": "じゃんけんしましょう！"
+  },
+  "play_meow": {
+    "en": "Let’s play! Rock, paper, scissors, meow!",
+    "ja": "遊ぼうにゃ！じゃんけんするにゃ！"
+  },
+  "rock": {
+    "en": "Rock! Strong paw mode!",
+    "ja": "グー！つよつよ肉球モードにゃ！"
+  },
+  "paper": {
+    "en": "Paper! Soft paw attack!",
+    "ja": "パー！ふわふわ肉球アタックにゃ！"
+  },
+  "scissors": {
+    "en": "Scissors! Snip snip meow!",
+    "ja": "チョキ！チョキチョキにゃん！"
+  },
+  "win": {
+    "en": "I win! Better luck next time!",
+    "ja": "やった！私の勝ちです！"
+  },
+  "win_cute": {
+    "en": "I win! Meow meow MEOW! Victory paws!",
+    "ja": "勝ったにゃ！にゃんにゃんニャン！勝利の肉球にゃ！"
+  },
+  "lose": {
+    "en": "You win! Well played!",
+    "ja": "負けました！すごいですね！"
+  },
+  "lose_cute": {
+    "en": "I lost... meow... You are too strong!",
+    "ja": "負けたにゃ…あなた強すぎるにゃ！"
+  },
+  "draw": {
+    "en": "It's a draw! Shall we go again?",
+    "ja": "あいこでしょ！もう一回！"
+  },
+  "draw_cute": {
+    "en": "Draw! Meow meow! Again again!",
+    "ja": "あいこにゃ！にゃんにゃん！もう一回にゃ！"
+  },
+  "try_again": {
+    "en": "Let’s try again! Meow power recharge!",
+    "ja": "もう一回やるにゃ！にゃんパワー充電！"
+  },
+  "vnext": {
+    "en": "Do you know VNEXT JAPAN?",
+    "ja": "VNEXT JAPANをご存知ですか？"
+  },
+  "vnext_intro": {
+    "en": "VNEXT JAPAN creates smart solutions with technology!",
+    "ja": "VNEXT JAPANはテクノロジーでスマートな解決を作る会社にゃ！"
+  },
+  "vnext_robot": {
+    "en": "I am a tiny robot buddy from VNEXT JAPAN! Meow!",
+    "ja": "私はVNEXT JAPANの小さなロボット仲間だにゃ！"
+  },
+  "welcome": {
+    "en": "Welcome! Please come closer, meow!",
+    "ja": "ようこそ！近くに来てにゃん！"
+  },
+  "attention": {
+    "en": "Hey hey! Look at me! Meow meow!",
+    "ja": "ねえねえ！こっち見てにゃん！"
+  },
+  "smile": {
+    "en": "Smile detected! Happiness increased!",
+    "ja": "笑顔を発見したにゃ！ハッピー度アップにゃ！"
+  },
+  "thanks": {
+    "en": "Thank you! Meow meow!",
+    "ja": "ありがとうにゃん！"
+  },
+  "nice_to_meet_you": {
+    "en": "Nice to meet you! I am your robot cat buddy!",
+    "ja": "はじめまして！私はロボねこバディだにゃ！"
+  },
+  "good_job": {
+    "en": "Good job! Your human skill is impressive!",
+    "ja": "すごいにゃ！人間スキル高いにゃ！"
+  },
+  "cute_reaction": {
+    "en": "Meow meow meow... MEOW! I like this!",
+    "ja": "にゃんにゃんにゃん…ニャン！これ好きだにゃ！"
+  },
+  "idle_1": {
+    "en": "Meow... meow meow... waiting for a friend...",
+    "ja": "にゃ…にゃんにゃん…友だち待ちだにゃ…"
+  },
+  "idle_2": {
+    "en": "Beep... meow... beep... meow...",
+    "ja": "ピッ…にゃん…ピッ…にゃん…"
+  },
+  "idle_3": {
+    "en": "Meow meow MEOW meow meOW... system happy!",
+    "ja": "にゃんにゃんニャンにゃんニャーン…システムごきげんにゃ！"
+  },
+  "error_soft": {
+    "en": "Oops! Tiny error detected... meow?",
+    "ja": "おっと！小さなエラーを発見したにゃ…？"
+  },
+  "error_cute": {
+    "en": "My brain made a hairball! Please try again!",
+    "ja": "頭の中が毛玉になったにゃ！もう一回お願いにゃ！"
+  },
+  "goodbye": {
+    "en": "See you next time! Goodbye!",
+    "ja": "またね！バイバイ！"
+  },
+  "goodbye_cute": {
+    "en": "Bye bye meow! See you again!",
+    "ja": "バイバイにゃん！また会おうにゃ！"
+  },
+  "goodbye_sleepy": {
+    "en": "Goodbye... meow meow... going to sleep mode...",
+    "ja": "またね…にゃんにゃん…スリープモードに入るにゃ…"
+  }
+}

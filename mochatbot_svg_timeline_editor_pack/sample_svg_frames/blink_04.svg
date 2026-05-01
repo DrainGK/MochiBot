@@ -1,0 +1,10 @@
+<svg width="641" height="234" viewBox="0 0 641 234" fill="none" xmlns="http://www.w3.org/2000/svg">
+<defs>
+  <filter id="shadow" x="-20%" y="-20%" width="140%" height="160%" filterUnits="objectBoundingBox" color-interpolation-filters="sRGB">
+    <feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#5B2ABF" flood-opacity="0.22"/>
+  </filter>
+</defs>
+
+<g filter="url(#shadow)"><rect x="60" y="56" width="135" height="35" rx="17.5" fill="#CBF9FE"/></g>
+<g filter="url(#shadow)"><rect x="446" y="56" width="135" height="35" rx="17.5" fill="#CBF9FE"/></g>
+</svg>

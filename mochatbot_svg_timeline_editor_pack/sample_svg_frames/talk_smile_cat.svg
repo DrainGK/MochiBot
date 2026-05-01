@@ -1,0 +1,21 @@
+<svg width="282" height="182" viewBox="0 0 282 182" fill="none" xmlns="http://www.w3.org/2000/svg">
+<defs>
+  <filter id="shadow" x="-20%" y="-20%" width="140%" height="160%" filterUnits="objectBoundingBox" color-interpolation-filters="sRGB">
+    <feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#5B2ABF" flood-opacity="0.22"/>
+  </filter>
+</defs>
+<g filter="url(#shadow)"><path d="
+M141 48
+C149 48 155 54 155 62
+C155 82 167 78 188 78
+C226 78 234 76 234 62
+C234 54 242 54 242 62
+C242 88 219 110 188 110
+C168 110 157 128 141 128
+C125 128 114 110 94 110
+C63 110 40 88 40 62
+C40 54 48 54 48 62
+C48 76 56 78 94 78
+C115 78 127 82 127 62
+C127 54 133 48 141 48Z" fill="#CBF9FE"/></g>
+</svg>
