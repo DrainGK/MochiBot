@@ -1,0 +1,8 @@
+pygame
+opencv-python
+mediapipe
+pillow
+numpy
+pytest
+python-dotenv
+openai
