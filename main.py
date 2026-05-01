@@ -5,6 +5,7 @@ import config as cfg
 from face_renderer import FaceRenderer
 from robot_state import RobotState, State
 from mochi_state import MochiState
+from controllers.mochi_controller import MochiController
 from vision import VisionTracker
 from audio import AudioManager
 from janken import JankenGame
@@ -69,14 +70,15 @@ def main():
     pygame.display.set_caption("MochiBot")
     clock  = pygame.time.Clock()
 
-    renderer  = FaceRenderer()
-    robot     = RobotState()
-    state     = MochiState()  # V2 central state (Phase 2)
-    vision    = VisionTracker()
-    audio     = AudioManager()
-    janken    = JankenGame()
-    qr_screen = QRScreen()
-    tts       = TTSManager()
+    renderer   = FaceRenderer()
+    robot      = RobotState()
+    state      = MochiState()                                # V2 central state (Phase 2)
+    controller = MochiController(state, renderer)            # V2 controller (Phase 3)
+    vision     = VisionTracker()
+    audio      = AudioManager()
+    janken     = JankenGame()
+    qr_screen  = QRScreen()
+    tts        = TTSManager()
     tts.set_renderer(renderer)   # auto-drive talking mouth animation
     vision.start()
 
@@ -108,13 +110,12 @@ def main():
                 if event.key in (pygame.K_q, pygame.K_ESCAPE):
                     _quit(vision)
                 elif event.key == pygame.K_SPACE:
-                    renderer.trigger_blink()
+                    controller.trigger_blink()
                 elif event.key in KEY_EXPRESSIONS:
                     state.expression = KEY_EXPRESSIONS[event.key]
-                    renderer.set_expression(state.expression)
                 elif event.key in KEY_JANKEN and robot.state == State.GAME:
                     result = janken.play(KEY_JANKEN[event.key])
-                    renderer.set_expression(result.expression)
+                    state.expression = result.expression
                     audio.play(result.outcome)
                     tts.say(result.outcome)   # win / lose / draw
                 elif event.key == pygame.K_g:
@@ -131,9 +132,9 @@ def main():
                     tts.say(key)
                     dialogue_idx += 1
 
-        # State machine
+        # State machine — RobotState drives the default expression for V2 state
         robot.update(dt)
-        renderer.set_expression(robot.expression)
+        state.expression = robot.expression
 
         # Audio + TTS on state entry
         if robot.state != prev_state:
@@ -150,8 +151,6 @@ def main():
             if robot.state == State.GAME:
                 tts.say("play")
             prev_state = robot.state
-
-        renderer.update(dt)
 
         # Vision: face tracking
         face_pos = vision.get_face_position()
@@ -187,18 +186,21 @@ def main():
                 and now - last_hand_played >= HAND_COOLDOWN):
             last_hand_played = now
             result = janken.play(hand)
-            renderer.set_expression(result.expression)
+            state.expression = result.expression
             audio.play(result.outcome)
             tts.say(result.outcome)   # win / lose / draw
 
         # Janken bounce display
         janken.update()
         if robot.state == State.GAME and janken.current is not None:
-            renderer.set_expression(janken.current.expression)
+            state.expression = janken.current.expression
+
+        # Controller drives the renderer from state (Phase 3)
+        controller.update(dt)
 
         # ---- Draw ----
         screen.fill(cfg.BACKGROUND_COLOR)
-        renderer.draw(screen)
+        controller.draw(screen)
 
         # HUD top line
         face_str = "face: ({:.2f}, {:.2f})".format(*face_pos) if face_pos else "face: --"

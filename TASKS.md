@@ -22,10 +22,10 @@
 - [ ] ✋ PAUSE — app runs, keyboard works, tests pass
 
 ## Phase 3 — Add MochiController
-- [ ] 3.1 create `controllers/` package with `mochi_controller.py`
-- [ ] 3.2 `MochiController` resolves expression from state (error→surprised, speaking→talking, thinking→sleepy, listening→curious, else→state.expression)
-- [ ] 3.3 update `main.py` to use controller
-- [ ] 3.4 add `tests/test_mochi_controller.py`
+- [x] 3.1 create `controllers/` package with `mochi_controller.py`
+- [x] 3.2 `MochiController` resolves expression from state (error→surprised, speaking→talking, thinking→sleepy, listening→curious, else→state.expression)
+- [x] 3.3 update `main.py` to use controller
+- [x] 3.4 add `tests/test_mochi_controller.py`
 - [ ] ✋ PAUSE — app runs, expressions still mappable
 
 ## Phase 4 — Add `talking` Expression and Mouth Animation
