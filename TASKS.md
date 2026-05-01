@@ -29,9 +29,9 @@
 - [ ] ✋ PAUSE — app runs, expressions still mappable
 
 ## Phase 4 — Add `talking` Expression and Mouth Animation
-- [ ] 4.1 add `talking` to valid expressions, `mouth_open` field, sine-wave update
-- [ ] 4.2 update `_draw_mouth()` for talking
-- [ ] 4.3 update renderer tests
+- [x] 4.1 add `talking` to valid expressions, `mouth_open` field, sine-wave update
+- [x] 4.2 update `_draw_mouth()` for talking
+- [x] 4.3 update renderer tests
 - [ ] ✋ PAUSE — talking mouth moves smoothly
 
 ## Phase 5 — Refactor Main Loop into App Class

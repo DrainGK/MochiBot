@@ -184,6 +184,12 @@ class FaceRenderer:
         self._talk_frame = 0
         self._talk_timer = 0.0
 
+        # V2 talking expression (Phase 4): sine-wave fallback mouth animation
+        # used when MochiState.is_speaking is True but no real TTS / lipsync
+        # data is driving _mouth_surf via set_mouth_frame(). Range [0.0, 1.0].
+        self.mouth_open  = 0.0
+        self._talk_phase = 0.0
+
         # Look override (separate from eye_look_x so vision writes don't clobber it)
         self._look_override   = None   # None | (target_x, hold_until_sec)
         self._override_look_x = 0.0
@@ -329,6 +335,13 @@ class FaceRenderer:
             self._anim_done = False
             self._in_cf     = False
             self._blink_idx = 0
+        elif name == 'talking':
+            # V2 talking expression: drive only the mouth, leave whatever
+            # eye animation is currently running alone. Reset the sine-wave
+            # phase so the mouth opens consistently from the start.
+            if self._mode == 'janken':
+                self._mode = 'normal'
+            self._talk_phase = 0.0
         elif name in _EMOTION_ANIMS:
             # Launch the matching emotion animation sequence.
             if self._mode == 'janken':
@@ -472,7 +485,24 @@ class FaceRenderer:
         now   = time.time()
 
         # Mouth frame is driven externally by TTSManager.set_mouth_frame()
-        # Nothing to do here — _mouth_surf is updated directly from the TTS thread.
+        # whenever real TTS audio is playing. As a fallback for the V2
+        # `talking` expression (Phase 4), animate `mouth_open` with a sine
+        # wave and cycle through the existing mouth surfaces. Real lipsync
+        # frames win because they call set_mouth_frame() directly which
+        # also sets _talking; we only animate here when expression is
+        # 'talking' AND the lipsync flag isn't active.
+        if self._expression == 'talking':
+            self._talk_phase += dt
+            self.mouth_open = (math.sin(self._talk_phase * 25.0) + 1.0) / 2.0
+            if self._mouth_surfs and not self._talking:
+                idx = min(
+                    int(self.mouth_open * len(self._mouth_surfs)),
+                    len(self._mouth_surfs) - 1,
+                )
+                self._mouth_surf = self._mouth_surfs[idx]
+        else:
+            self.mouth_open  = 0.0
+            self._talk_phase = 0.0
 
         # State-of-mind scheduler
         in_idle = (self._mode == 'normal'
@@ -662,7 +692,28 @@ class FaceRenderer:
         mouth_dx = 0
         if abs(dx) > MOUTH_FOLLOW_THRESHOLD:
             excess   = dx - MOUTH_FOLLOW_THRESHOLD * (1 if dx > 0 else -1)
-        surface.blit(self._mouth_surf, (cx - mw // 2 + mouth_dx, cy - mh // 2 + 140))
+            mouth_dx = int(excess * MOUTH_FOLLOW_RATIO)
+
+        mouth_x = cx + mouth_dx
+        mouth_y = cy + 140
+
+        if self._expression == 'talking' and not self._talking:
+            open_amount = 0.25 + self.mouth_open * 0.75
+            mouth_w = max(24, int(mw * 0.55))
+            mouth_h = max(12, int(mh * 0.30 * open_amount))
+            pygame.draw.ellipse(
+                surface,
+                GLOW_COLOR,
+                (
+                    mouth_x - mouth_w // 2,
+                    mouth_y - mouth_h // 2,
+                    mouth_w,
+                    mouth_h,
+                ),
+            )
+            return
+
+        surface.blit(self._mouth_surf, (mouth_x - mw // 2, mouth_y - mh // 2))
 
     def _draw_janken(self, surface, cx, cy):
         """Janken SVG with a gentle sine-wave bounce (0.8 s period, +-15 px)."""

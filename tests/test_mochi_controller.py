@@ -143,3 +143,53 @@ def test_trigger_blink_delegates_to_renderer():
     controller.trigger_blink()
     controller.trigger_blink()
     assert fake.blinks == 2
+
+
+# ---------------------------------------------------------------------------
+# Memoisation: set_expression should not be called every frame for the same
+# resolved value (it would restart animated emotions in FaceRenderer).
+# ---------------------------------------------------------------------------
+
+class CountingRenderer(FakeRenderer):
+    def __init__(self):
+        super().__init__()
+        self.set_expression_calls = []
+
+    def set_expression(self, expression):
+        super().set_expression(expression)
+        self.set_expression_calls.append(expression)
+
+
+def test_set_expression_only_called_on_change():
+    fake = CountingRenderer()
+    state = MochiState(expression="happy")
+    controller = MochiController(state, fake)
+
+    # 5 frames with no state change → only one set_expression call.
+    for _ in range(5):
+        controller.update(0.016)
+    assert fake.set_expression_calls == ["happy"]
+
+
+def test_set_expression_called_when_resolution_changes():
+    fake = CountingRenderer()
+    state = MochiState(expression="happy")
+    controller = MochiController(state, fake)
+
+    controller.update(0.016)
+    state.is_thinking = True
+    controller.update(0.016)
+    state.is_thinking = False
+    state.is_speaking = True
+    controller.update(0.016)
+    assert fake.set_expression_calls == ["happy", "sleepy", "talking"]
+
+
+def test_renderer_update_called_every_frame_regardless_of_memoisation():
+    fake = CountingRenderer()
+    controller = MochiController(MochiState(expression="happy"), fake)
+    for _ in range(4):
+        controller.update(0.016)
+    # set_expression deduped (1 call), but update() ticked every frame.
+    assert len(fake.update_calls) == 4
+    assert fake.set_expression_calls == ["happy"]
