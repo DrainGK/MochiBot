@@ -4,6 +4,7 @@ import time
 import config as cfg
 from face_renderer import FaceRenderer
 from robot_state import RobotState, State
+from mochi_state import MochiState
 from vision import VisionTracker
 from audio import AudioManager
 from janken import JankenGame
@@ -70,6 +71,7 @@ def main():
 
     renderer  = FaceRenderer()
     robot     = RobotState()
+    state     = MochiState()  # V2 central state (Phase 2)
     vision    = VisionTracker()
     audio     = AudioManager()
     janken    = JankenGame()
@@ -108,7 +110,8 @@ def main():
                 elif event.key == pygame.K_SPACE:
                     renderer.trigger_blink()
                 elif event.key in KEY_EXPRESSIONS:
-                    renderer.set_expression(KEY_EXPRESSIONS[event.key])
+                    state.expression = KEY_EXPRESSIONS[event.key]
+                    renderer.set_expression(state.expression)
                 elif event.key in KEY_JANKEN and robot.state == State.GAME:
                     result = janken.play(KEY_JANKEN[event.key])
                     renderer.set_expression(result.expression)

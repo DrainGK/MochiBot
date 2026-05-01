@@ -16,9 +16,9 @@
 - [ ] ✋ PAUSE — `make install`, `make run`, `make test`
 
 ## Phase 2 — Add Central MochiState
-- [ ] 2.1 create `mochi_state.py` with `MochiState` dataclass (expression, is_listening, is_thinking, is_speaking, current_user_text, current_bot_text, current_audio_path, last_error)
-- [ ] 2.2 instantiate in `main.py`, keep keyboard controls working
-- [ ] 2.3 add `tests/test_mochi_state.py` (defaults + updates)
+- [x] 2.1 create `mochi_state.py` with `MochiState` dataclass (expression, is_listening, is_thinking, is_speaking, current_user_text, current_bot_text, current_audio_path, last_error)
+- [x] 2.2 instantiate in `main.py`, keep keyboard controls working
+- [x] 2.3 add `tests/test_mochi_state.py` (defaults + updates)
 - [ ] ✋ PAUSE — app runs, keyboard works, tests pass
 
 ## Phase 3 — Add MochiController
