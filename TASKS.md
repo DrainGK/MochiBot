@@ -35,9 +35,9 @@
 - [ ] ✋ PAUSE — talking mouth moves smoothly
 
 ## Phase 5 — Refactor Main Loop into App Class
-- [ ] 5.1 create `app.py` with `MochiApp` class (init, run, quit)
-- [ ] 5.2 reduce `main.py` to `MochiApp().run()`
-- [ ] 5.3 keep keyboard, hint overlay, FPS, behavior unchanged
+- [x] 5.1 create `app.py` with `MochiApp` class (init, run, quit)
+- [x] 5.2 reduce `main.py` to `MochiApp().run()`
+- [x] 5.3 keep keyboard, hint overlay, FPS, behavior unchanged
 - [ ] ✋ PAUSE — `python main.py` still works
 
 ## Phase 6 — Add DialogueService
