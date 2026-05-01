@@ -245,6 +245,7 @@ class MochiApp:
         self.screen.fill(cfg.BACKGROUND_COLOR)
         self.controller.draw(self.screen)
         self._draw_hud()
+        self._draw_debug_overlay()
 
         if self.robot.state == State.GAME:
             self.janken.draw(
@@ -267,6 +268,38 @@ class MochiApp:
             hud_parts.append("hand: {}".format(self.hand or "--"))
         state_text = self.font_small.render("   ".join(hud_parts), True, (160, 200, 220))
         self.screen.blit(state_text, (20, 20))
+
+    def _draw_debug_overlay(self):
+        if not cfg.MOCHI_DEBUG_OVERLAY:
+            return
+
+        state_name = self._debug_state_name()
+        lines = [
+            f"STATE: {state_name}",
+            f"USER: {self.state.current_user_text or '--'}",
+            f"BOT: {self.state.current_bot_text or '--'}",
+        ]
+        if self.state.last_error:
+            lines.append(f"ERROR: {self.state.last_error}")
+
+        x = 20
+        y = 54
+        line_h = 24
+        for i, line in enumerate(lines):
+            color = (190, 210, 220) if not line.startswith("ERROR:") else (230, 130, 130)
+            text = self.font_small.render(line, True, color)
+            self.screen.blit(text, (x, y + i * line_h))
+
+    def _debug_state_name(self):
+        if self.state.last_error:
+            return "error"
+        if self.state.is_speaking:
+            return "speaking"
+        if self.state.is_thinking:
+            return "thinking"
+        if self.state.is_listening:
+            return "listening"
+        return self.state.expression or "idle"
 
     def _draw_hints(self):
         line_h = 26

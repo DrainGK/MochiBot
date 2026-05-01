@@ -55,8 +55,8 @@
 - [ ] ✋ PAUSE — pressing T doesn't freeze animation
 
 ## Phase 8 — Add Text Display Overlay for Debug
-- [ ] 8.1 add `MOCHI_DEBUG_OVERLAY` env var
-- [ ] 8.2 render state / user text / bot text / last error subtly
+- [x] 8.1 add `MOCHI_DEBUG_OVERLAY` env var
+- [x] 8.2 render state / user text / bot text / last error subtly
 - [ ] ✋ PAUSE — overlay visible in dev, hidden in exhibition
 
 ## Phase 9 — Add TTSService Interface

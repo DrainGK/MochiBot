@@ -21,7 +21,6 @@ class _Surface:
     def convert_alpha(self): return self
 pygame_stub.Surface = _Surface
 pygame_stub.image = types.SimpleNamespace(fromstring=lambda *a, **kw: _Surface())
-pygame_stub.draw = types.SimpleNamespace(ellipse=lambda *a, **kw: None)
 sys.modules["pygame"] = pygame_stub
 
 # -- Stub cairosvg --
@@ -370,21 +369,16 @@ def test_set_expression_talking_resets_phase():
     assert r._talk_phase == 0.0
 
 
-def test_talking_draws_animated_ellipse_when_tts_is_not_driving():
+def test_talking_blits_current_cat_mouth_surface_when_tts_is_not_driving():
     r = make_renderer()
     r.set_expression('talking')
     r.update(0.05)
+    surface = _Surface()
 
-    calls = []
-    orig_ellipse = fr.pygame.draw.ellipse
-    fr.pygame.draw.ellipse = lambda *a, **kw: calls.append(a)
-    try:
-        r._draw_mouth(_Surface(), 960, 540, 0)
-    finally:
-        fr.pygame.draw.ellipse = orig_ellipse
+    r._draw_mouth(surface, 960, 540, 0)
 
-    assert len(calls) == 1
-    assert calls[0][1] == fr.GLOW_COLOR
+    assert len(surface.blits) == 1
+    assert surface.blits[0][0] is r._mouth_surf
 
 
 def test_talking_blits_mouth_surface_when_tts_is_driving():

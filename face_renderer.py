@@ -697,22 +697,6 @@ class FaceRenderer:
         mouth_x = cx + mouth_dx
         mouth_y = cy + 140
 
-        if self._expression == 'talking' and not self._talking:
-            open_amount = 0.25 + self.mouth_open * 0.75
-            mouth_w = max(24, int(mw * 0.55))
-            mouth_h = max(12, int(mh * 0.30 * open_amount))
-            pygame.draw.ellipse(
-                surface,
-                GLOW_COLOR,
-                (
-                    mouth_x - mouth_w // 2,
-                    mouth_y - mouth_h // 2,
-                    mouth_w,
-                    mouth_h,
-                ),
-            )
-            return
-
         surface.blit(self._mouth_surf, (mouth_x - mw // 2, mouth_y - mh // 2))
 
     def _draw_janken(self, surface, cx, cy):

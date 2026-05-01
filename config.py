@@ -33,6 +33,7 @@ OPENAI_API_KEY         = os.getenv("OPENAI_API_KEY")
 MOCHI_MODEL            = os.getenv("MOCHI_MODEL", "gpt-4.1-nano")
 MOCHI_TTS_PROVIDER     = os.getenv("MOCHI_TTS_PROVIDER", "external")
 MOCHI_AUDIO_OUTPUT_DIR = os.getenv("MOCHI_AUDIO_OUTPUT_DIR", "./audio_output")
+MOCHI_DEBUG_OVERLAY    = _env_bool("MOCHI_DEBUG_OVERLAY", True)
 
 # ---------------------------------------------------------------------------
 # Display

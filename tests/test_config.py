@@ -30,3 +30,7 @@ def test_blink_timing():
     assert cfg.BLINK_MIN > 0
     assert cfg.BLINK_MAX > cfg.BLINK_MIN
     assert cfg.BLINK_DURATION > 0
+
+
+def test_v2_debug_overlay_defaults_on():
+    assert cfg.MOCHI_DEBUG_OVERLAY is True
